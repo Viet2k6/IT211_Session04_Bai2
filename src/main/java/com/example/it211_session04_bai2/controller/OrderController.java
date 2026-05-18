@@ -1,11 +1,8 @@
 package com.example.it211_session04_bai2.controller;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import com.example.it211_session04_bai2.model.Order;
+import com.example.it211_session04_bai2.model.OrderRequest;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.UUID;
 
 @RestController
@@ -14,36 +11,14 @@ public class OrderController {
 
     @PostMapping
     public Order createOrder(@RequestBody OrderRequest request) {
-
+        String orderId = UUID.randomUUID().toString();
+        
         return new Order(
-                UUID.randomUUID().toString(),
-                request.getCustomerName(),
-                request.getAddress(),
-                request.getProductId(),
-                request.getQuantity()
+                orderId,
+                request.customerName(),
+                request.address(),
+                request.productId(),
+                request.quantity()
         );
-    }
-
-    @Getter
-    @Setter
-    @NoArgsConstructor
-    @AllArgsConstructor
-    static class OrderRequest {
-        private String customerName;
-        private String address;
-        private String productId;
-        private int quantity;
-    }
-
-    @Getter
-    @Setter
-    @NoArgsConstructor
-    @AllArgsConstructor
-    static class Order {
-        private String orderId;
-        private String customerName;
-        private String address;
-        private String productId;
-        private int quantity;
     }
 }
